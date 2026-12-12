@@ -1,91 +1,54 @@
-# Expense Tracker Pro
+# Trackor · Expense Tracker Pro
 
-A modern personal finance management application built with Flutter and Firebase that helps users track income, expenses, transfers, and savings goals through a secure and intuitive mobile experience.
+Trackor is a personal finance app built with Flutter and Firebase. Track income and expenses across cash wallets and manually added bank accounts, review monthly spending, and set money aside in savings pots.
 
-## Overview
+## App preview
 
-Expense Tracker Pro is a full-featured finance management application designed to provide users with better visibility and control over their financial activities. The application supports multiple accounts, transaction management, savings goals, secure authentication, and account-based money transfers.
+| **Home dashboard** | **Transaction history** | **Savings pot details** |
+| :---: | :---: | :---: |
+| <a href="docs/screenshots/dashboard.webp"><img src="docs/screenshots/dashboard.webp" width="200" alt="Home dashboard"></a> | <a href="docs/screenshots/transaction-history.webp"><img src="docs/screenshots/transaction-history.webp" width="200" alt="Transaction history"></a> | <a href="docs/screenshots/savings-pot-details.webp"><img src="docs/screenshots/savings-pot-details.webp" width="200" alt="Savings pot details"></a> |
+| See recent activity and open balance, expense, savings, and analysis shortcuts. | Browse entries by month and filter by account. | View the pot balance and access deposits, withdrawals, and activity history. |
 
-## Key Features
+[View the full screenshot walkthrough](docs/screenshots.md)
 
-### Authentication & Security
+## Features
 
-* Firebase Authentication
-* Secure login and account management
-* MPIN-based transaction verification
-* Session persistence
+| Feature | What it does |
+| --- | --- |
+| Dashboard and accounts | Review recent activity and tracked balances. Add cash wallets or enter bank account details and opening balances manually. |
+| Income and expenses | Record transactions, assign categories and tags, and filter history by account or month. |
+| Money and analysis | Set monthly budgets and explore spending, income, and category breakdowns. |
+| Transfers | Record transfers between tracked accounts and log expenses associated with contacts through the **Pay Anyone** screen. |
+| Savings pots | Create a pot for a goal, allocate a portion of a tracked balance, review pot activity, and close the pot when done. |
+| Sign-in and MPIN | Sign in with Firebase Authentication and use the in-app MPIN prompts for selected actions. |
 
-### Financial Management
+Bank accounts, transfers, and **Pay Anyone** are ledger entries managed in Firestore. Phone verification during onboarding uses a prototype check.
 
-* Expense tracking
-* Income tracking
-* Multiple account management
-* Transaction categorization
-* Complete transaction history
+## Tech stack and project structure
 
-### Money Movement
+| Technology | Role |
+| --- | --- |
+| Flutter and Dart | Mobile UI and app logic |
+| Firebase Authentication | Registration and sign-in |
+| Cloud Firestore | User profiles, accounts, transactions, pots, and budgets |
+| SharedPreferences | Local sign-in convenience data |
 
-* Account-to-account transfers
-* Pay anyone functionality
-* Self-transfer between accounts
-* Transfer history and tracking
+The Flutter entry point is [`lib/main.dart`](lib/main.dart). The feature modules under [`lib/features`](lib/features) cover authentication, accounts, transactions, money and analysis, savings pots, and profiles.
 
-### Savings Goals (Pots)
+## Run on Android
 
-* Create custom savings pots
-* Categorize savings goals
-* Transfer funds into pots
-* Pot activity history
-* Pot closure management
+1. Install Flutter, the Android SDK, and JDK 17.
+2. In your Firebase project, register the Android app with the package name `com.example.expense_tracker`. Place its `google-services.json` in `android/app/`.
+3. Enable Email/Password sign-in and configure Cloud Firestore for your test account and its data.
+4. From the project root, run the following with an Android emulator or device connected.
 
-### User Experience
-
-* Modern Flutter UI
-* Dark theme design
-* Responsive layouts
-* Persistent local storage
-
-## Technology Stack
-
-| Technology              | Purpose                           |
-| ----------------------- | --------------------------------- |
-| Flutter                 | Cross-platform mobile development |
-| Dart                    | Application development           |
-| Firebase Authentication | User authentication               |
-| Cloud Firestore         | Real-time database                |
-| SharedPreferences       | Local data persistence            |
-
-## Project Architecture
-
-The application follows a feature-based architecture for scalability and maintainability.
-
-```text
-lib/
-├── features/
-│   ├── auth/
-│   ├── account/
-│   ├── money/
-│   ├── transactions/
-│   ├── pots/
-│   └── profile/
-```
-
-## Current Development Status
-
-The project is actively under development with core finance management functionality already implemented.
-
-### Planned Enhancements
-
-* Budget planning and tracking
-* Spending analytics dashboard
-* Financial insights and reports
-* Cloud backup improvements
-* Push notifications
-* Data visualization and charts
+   ```sh
+   flutter pub get
+   flutter run
+   ```
 
 ## Author
 
-Naseem Sabah A P
-
-B.Tech Computer Science Engineering
+Naseem Sabah A P  
+B.Tech Computer Science Engineering  
 Cochin University of Science and Technology (CUSAT)
