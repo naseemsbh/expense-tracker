@@ -50,5 +50,5 @@ The Flutter entry point is [`lib/main.dart`](lib/main.dart). The feature modules
 ## Author
 
 Naseem Sabah A P  
-B.Tech Computer Science Engineering  
+B.Tech Information Technology
 Cochin University of Science and Technology (CUSAT)
